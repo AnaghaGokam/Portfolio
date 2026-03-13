@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    * {
+        margin: 0px;
+        padding: 0px;
+        font-family: sans-serif;
+    }
+
+    nav {
+        height: 60px;
+        width: 1521px;
+        background-color: rgb(98, 17, 17);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+    }
+
+    a {
+        color: burlywood;
+        text-decoration: none;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    #p1 {
+        height: 600px;
+        width: 1200px;
+        background-color: rgba(255, 228, 196, 0.8);
+        position: absolute;
+        top: 90px;
+        margin-left: 170px;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #g1 {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+
+    .a1 {
+        border: 2px solid black;
+        height: 380px;
+        width: 300px;
+        position: absolute;
+        top: 95px;
+        left: 35px;
+        background-image: url(25EU06R0005.jpg);
+        background-size: cover;
+        border-radius: 20px;
+        opacity: 1;
+    }
+
+    .a1:hover {
+        transform: scaleX(1.1);
+    }
+
+    .a1:hover+.hide {
+        display: block;
+    }
+
+    .hide {
+        display: none;
+        position: absolute;
+        left: 120px;
+        top: 490px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    }
+
+    #g2 {
+        height: 300px;
+        width: 750px;
+        border-radius: 20px;
+        position: absolute;
+        left: 370px;
+        top: 130px;
+        background-color: rgb(217, 101, 101);
+        opacity: 0.7;
+        padding: 10px;
+    }
+
+    .hero h2 {
+
+        animation: fadeInDown 1.5s;
+    }
+
+    .hero span {
+        color: black;
+    }
+
+    .typing {
+        border-right: 2px solid #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        width: 22ch;
+        animation: typing 4s steps(22) infinite alternate, blink 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+        from {
+            width: 0;
+        }
+
+        to {
+            width: 22ch;
+        }
+    }
+
+    @keyframes blink {
+
+        from,
+        to {
+            border-color: transparent;
+        }
+
+        50% {
+            border-color: white;
+        }
+    }
+
+    .b1 {
+        border-radius: 10px;
+        padding: 15px;
+        color: black;
+        background-color: palegoldenrod;
+        margin-left: 280px;
+        margin-top: 30px;
+    }
+
+    #T1 {
+        border-collapse: collapse;
+        border: 1px white;
+        margin-top: 20px;
+        color: white;
+        text-align: center;
+    }
+
+    th,
+    td {
+        padding: 10px;
+
+    }
+
+    button:hover {
+        background-color: paleturquoise;
+        border-radius: 5px;
+    }
+
+    #div2 {
+        height: 2700px;
+        width: 1521px;
+        background-color: burlywood;
+        position: absolute;
+        top: 800px;
+    }
+
+    #grid {
+        display: grid;
+        grid-template-columns: repeat(2, 800px);
+        grid-template-rows: repeat(6, 400px);
+        background-color: rgb(137, 77, 77);
+        align-items: center;
+        gap: 10px;
+        border: 2px black solid;
+        gap: 50px 20px;
+    }
+
+    #d2 {
+        width: 700px;
+    }
+
+    h2,
+    ul,
+    li,
+    p {
+        padding-top: 7px;
+    }
+
+    #div3 {
+        height: 370px;
+        width: 1521px;
+        background-color: rgb(102, 40, 40);
+        position: relative;
+        top: 2581px;
+    }
+
+    .skills-bar {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .bar {
+        background: #ddd;
+        border-radius: 20px;
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
+
+    .bar span {
+        display: block;
+        height: 15px;
+        background: #00adb5;
+        border-radius: 20px;
+        animation: grow 2s ease;
+    }
+
+    @keyframes grow {
+        from {
+            width: 0;
+        }
+
+        to {
+            width: inherit;
+        }
+    }
+
+    #div4 {
+        height: 300px;
+        width: 1521px;
+        background-color: #b13e47;
+        position: relative;
+        top: 2580px;
+        text-align: center;
+    }
+
+    .achievements-certifications {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+
+    .achievements-section .column h3 {
+        font-size: 22px;
+        margin-bottom: 15px;
+        color: #444;
+        border-left: 4px solid #007bff;
+        padding-left: 10px;
+    }
+
+    .achievements-section ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .achievements-section ul li {
+        background: #fff;
+        padding: 12px 15px;
+        margin-bottom: 12px;
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        font-size: 16px;
+        transition: transform 0.2s ease-in-out;
+    }
+
+    .achievements-section ul li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    #div5{
+        height: 400px;
+        width: 1521px;
+        background-color: rgb(87, 19, 19);
+        position: absolute;
+        top: 4168px;
+    }
+    form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 500px;
+  margin: auto;
+}
+
+form input, form textarea {
+  padding: 12px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border 0.3s;
+}
+
+form input:focus, form textarea:focus {
+  border-color: #00adb5;
+}
+</style>
+
+<body>
+    <nav>
+        <a href="#About">About</a>
+        <a href="#Projects">Projects</a>
+        <a href="#Skills">Skills</a>
+        <a href="#Achievements and Certifications">Achievements and Certifications</a>
+        <a href="#Contact Section">Contact Section</a>
+    </nav>
+    <section id="About">
+        <div id="div1">
+            <video autoplay muted loop id="myVideo" style="width: 1520px; ">
+                <source src="21472-318172509_medium.mp4" type="video/mp4">
+            </video>
+            <div id="p1">
+                <div id="g1">
+                    <div class="a1"></div>
+                    <div class="hide">ANAGHA GOKAM</div>
+
+                </div>
+                <div id="g2">
+                    <header class="hero reveal" style="margin-top: 10px; margin-left: 20px;">
+                        <h2>Hello, I'm <span>Anagha Gokam</span></h2>
+                        <p class="typing" style="margin-top: 10px;">Web Developer | Designer | Learner</p>
+                        <table id="T1" border="1">
+                            <tr>
+                                <th>NAME</th>
+                                <th>AGE</th>
+                                <th>GENDER</th>
+                                <th>QUALIFICTIONS</th>
+                                <th>SKILLS</th>
+                            </tr>
+                            <tr>
+                                <td>Anagha Gokam</td>
+                                <td>18</td>
+                                <td>Female</td>
+                                <td>B-TECH</td>
+                                <td>Web Technology,CSS,JavaScript,Python</td>
+
+                            </tr>
+                        </table>
+                        <button class="b1"><a href="#Projects" class="btn" style="color: black; margin-top: 20px;">View
+                                My Work</a></button>
+                    </header>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="Projects">
+        <div id="div2">
+            <div style="text-align: center; padding-top: 10px;">
+                <h1>Projects</h1>
+            </div>
+            <div id="grid">
+                <div id="d1"><img src="Screenshot (272).png" height="400px" width="800px" style="margin-top: 50px;">
+                </div>
+                <div id="d2">
+                    <p>
+
+                    <h1>Student Expense Tracker</h1>
+                    <p>It's a beautiful, student-friendly expense tracker that makes financial
+                        management both
+                        simple
+                        and engaging! This is inspired by modern fintech apps but tailored
+                        specifically for
+                        students with gamification and smart insights.</p>
+                    <ul>
+                        <h2>Key Features</h2>
+                        <li> Complete expense recording with all input fields (date,
+                            category, amount, shared
+                            expenses,
+                            daily targets, notes, payment modes)</li>
+                        <li> Interactive dashboard with summary cards, progress tracking,
+                            and beautiful charts</li>
+                        <li> Gamified savings goal tracker with achievement badges and
+                            motivational messages</li>
+                        <li> Advanced filtering and search for expense history</li>
+                        <li> Responsive design with slide-out sidebar for quick expense
+                            entry</li>
+                        <li> Local storage for data persistence</li>
+                        <li> Modern gradient-based design system with smooth animations</li>
+                    </ul>
+                    </p>
+                    <span>Git-Hub Repo-link</span> <a href="https://preview--fund-savvy-student.lovable.app/"
+                        style="color: black;">---- Click this icon <img src="github-mark-white.png" height="30px"
+                            width="30px"></a>
+                </div>
+                <div id="d3"><img src="Screenshot (273).png" height="400px" width="800px"></div>
+                <div id="d2">
+                    <p>
+
+                    <h1>FinanceHub</h1>
+                    <p>It's a beautiful, student-friendly expense tracker that makes financial
+                        management both
+                        simple
+                        and engaging! This is inspired by modern fintech apps but tailored
+                        specifically for
+                        students with gamification and smart insights.</p>
+                    <ul>
+                        <h2>Key Features</h2>
+                        <li> Dashboard Overview: Beautiful financial summary cards showing income, expenses, and balance
+                        </li>
+                        <li>Transaction Tracking: Easy forms to add income (pocket money, jobs, scholarships,
+                            stipends) and
+                            expenses (food, rent, travel, entertainment, study materials)</li>
+                        <li> Visual Analytics: Interactive pie chart showing expense breakdown with percentages</li>
+                        <li>Savings Goals: Track progress toward financial goals with visual progress bars</li>
+                        <li>Smart Tips: Personalized financial advice based on spending patterns and savings rate</li>
+                    </ul>
+                    </p>
+                    <span>Git-Hub Repo-link</span> <a href="https://preview--smart-student-sprout.lovable.app/"
+                        style="color: black;">---- Click this icon <img src="github-mark-white.png" height="30px"
+                            width="30px"></a>
+                </div>
+                <div id="d5"><img src="Screenshot (274).png" height="400px" width="800px"></div>
+                <div id="d6 ">
+                    <p>
+
+                    <h1>Mallareddy College Website</h1>
+                    <p>
+                    <ul>
+                        <li>About the College : Vision, mission, history, and values.</li>
+
+                        <li>Academics : Courses, departments, and curriculum highlights.</li>
+
+                        <li>Admissions : Eligibility, process, and important dates.</li>
+
+                        <li>Campus Life : Clubs, events, sports, and student activities.</li>
+
+                        <li>Achievements & Spotlights : Awards, rankings, and success stories.</li>
+
+                        <li>Facilities & Infrastructure : Library, labs, hostels, and digital resources.</li>
+
+                        <li>Placements & Career Support : Training, internships, and recruiters.</li>
+
+                        <li>Research & Innovation : Projects, publications, and collaborations.</li>
+
+                        <li>Alumni Network : Notable alumni and mentorship opportunities.</li>
+
+                        <li> Contact & Support : Helplines, feedback, and quick links.</li>
+                    </ul>
+                    </p>
+                    <span>Git-Hub Repo-link</span> <a href="https://preview--smart-student-sprout.lovable.app/"
+                        style="color: black;">---- Click this icon <img src="github-mark-white.png" height="30px"
+                            width="30px"></a>
+                    <a href="http://127.0.0.1:5501/DAY%206/home.html" style="color: black;"> link for website(click the
+                        icon) <img src="MRDU.png" style="height: 40px; width: 40px;"></a>
+                </div>
+                <div id="d7"><img src="Screenshot (275).png" height="400px" width="800px"></div>
+                <div id="d2">
+                    <p>
+
+                    <h1>Tourism In Sikkim</h1>
+                    <p>
+                    <ul>
+                        <li>Features of the Tourism App</li>
+
+                        <li>Virtual Travel Guide : Detailed information about attractions, monasteries, and cultural
+                            sites.</li>
+
+                        <li>360° Virtual Tours : Explore destinations before visiting.</li>
+
+                        <li>Smart Navigation : Real-time maps and transport directions.</li>
+
+                        <li>Local Cuisine & Food Delivery : Discover and order traditional Sikkimese dishes.</li>
+
+                        <li>Shopping Assistance : Find local markets, handicrafts, and souvenirs.</li>
+
+                        <li>Weather & Alerts : Live weather updates and travel advisories.</li>
+
+                        <li>Customized Itineraries : AI-based travel plans tailored to user preferences.</li>
+
+                        <li>Save & Share Trips : Bookmark favorite spots and share itineraries with friends.</li>
+
+                        <li>Offline Access : Key information available without internet.</li>
+
+                        <li>Multi-language Support : To help international tourists explore easily.</li>
+                    </ul>
+                    </p>
+                    <span>Git-Hub Repo-link</span> <a href=" https://github.com/AnaghaGokam/Tourism"
+                        style="color: black;">---- Click this icon <img src="github-mark-white.png" height="30px"
+                            width="30px"></a>
+                    <a href="http://127.0.0.1:5501/TourismInSikkim/index.html"
+                        style="color: black;"> link for website(click the
+                        icon) <img src="WhatsApp Image 2025-10-04 at 2.10.08 PM.jpeg" style="height: 40px; width: 40px;"></a>
+                </div>
+                <div id="d9"><img src="Screenshot (278).png" height="400px" width="800px"></div>
+                <div id="d2">
+                    <p>
+
+                    <h1>Adaptive Learning Management System</h1>
+                    <p>A web-based Adaptive Learning Management System (ALMS) that serves as an intelligent study
+                        companion, personalizing the learning experience for individual students.</p>
+                    <ul>
+                        <h2>Key Features</h2>
+                        <li> Allow students/teachers to upload educational content in PDF or text format. </li>
+                        <li> Implement document parsing and structured storage (chapters, topics, keywords) and Enable a
+                            search function to retrieve relevant content quickly,Automated Assessments</li>
+                        <li> Generate quizzes/tests automatically from uploaded study material and support multiple
+                            formats: MCQs, fill-in-the-blank, short answers, and true/false.</li>
+                        <li>Include adaptive difficulty (easier or harder questions based on student
+                            responses),Performance Analytics Dashboard and Track student progress (completed modules,
+                            scores, time spent).</li>
+                        <li>Personalized Learning Recommendations and suggest study materials, practice questions, or
+                            revision topics based on analytics.</li>
+                    </ul>
+                    </p>
+                    <span>Git-Hub Repo-link</span> <a
+                        href="https://lovable.dev/projects/d227d10b-5881-414f-b8b8-90479119a32e"
+                        style="color: black;">---- Click this icon <img src="github-mark-white.png" height="30px"
+                            width="30px"></a>
+                </div>
+                <div id="d11"><img src="Screenshot (279).png" height="400px" width="800px"></div>
+                <div id="d2">
+                    <p>
+
+                    <h1>I Can't Resist</h1>
+                    <p>A modern, health-conscious recipe app
+
+                        Unique blend of global food, personal health, and community
+                    </p>
+                    <ul>
+                        <h2>Key Features</h2>
+                        <li>🎥 Video Recipes</li>
+
+                        <li>🌤️ Smart Weather Suggestions</li>
+
+                        <li> 🧑‍🍳 User-generated Recipes</li>
+
+                        <li>📦 Ingredient Delivery</li>
+
+                        <li>
+                            <❤️ Health & Nutrition Tracking</li>
+
+                        <li>Color scheme: Wine/Reddish-orange gradient</li>
+
+                        <li>50+ global cuisines,
+
+                            Ingredient swaps, cost estimations, allergens</li>
+
+                        <li>Subtitled video tutorials with offline options</li>
+                    </ul>
+                    </p>
+                    <span>Website-link</span> <a href="https://i-cant-resist-2c8b7bd2.base44.app/"
+                        style="color: black;">---- Click this icon <img
+                            src="WhatsApp Image 2025-09-24 at 10.30.53 AM.jpeg" height="40px" width="40px"></a>
+                </div>
+            </div>
+    </section>
+    <div id="div3">
+        <section id="Skills">
+
+            <div style="text-align: center;">
+                <h2>Skills</h2>
+            </div> <br><br>
+            <div class="skills-bar">
+                <p>HTML</p>
+                <div class="bar"><span style="width: 95%"></span></div>
+                <p>CSS</p>
+                <div class="bar"><span style="width: 88%"></span></div>
+                <p>JavaScript</p>
+                <div class="bar"><span style="width: 45%"></span></div>
+                <p>Python</p>
+                <div class="bar"><span style="width: 65%"></span></div>
+            </div>
+    </div>
+    </section>
+    <div id="div4"><br><br>
+        <section id="Achievements and Certifications">
+            <div style="text-align: center;">
+                <h1>Achievements and Certifications</h1>
+            </div><br><br>
+            <div class="achievements-certifications">
+
+                <!-- Achievements -->
+                <div class="column">
+                    <h3>Achievements</h3>
+                    <ul>
+                        <li>Secured <strong>2nd Place</strong> in AI-THON conducted in Mallareddy (MR) Deemed to be University</li>
+                    </ul>
+                </div>
+
+                <!-- Certifications -->
+                <div class="column">
+                    <h3>Certifications</h3>
+                    <ul>
+                        <li>Certification in AI-THON</li>
+                        <li>Certificate of Participation on AI Training with Gemini</li>
+                    </ul>
+                </div>
+        </section>
+    </div>
+    <div id="div5">
+        <section id="Contact Section" class="reveal">
+            <div style="text-align: center;"><h2>Contact Me</h2></div><br><br>
+            <form>
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn" style="padding: 20px; border-radius: 28px;">Send</button>
+            </form>
+        </section>
+    </div>
+    <div style="position: absolute; top: 4565px; background-color: #272323; text-align: center; width: 1521px; color: white;"><footer>
+    <p>© 2026 AG| All Rights Reserved</p>
+  </footer></div>
+</body>
+
+</html>
